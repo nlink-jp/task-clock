@@ -21,10 +21,10 @@ func TestExpand(t *testing.T) {
 		{"${HOME}/data", "/Users/x/data"},
 		{"${HOME}${A_1}", "/Users/xone"},
 		{"pre-${_X}-post", "pre-u-post"},
-		{"$${HOME}", "${HOME}"},          // escape: literal ${HOME}
-		{"$$", "$$"},                     // $$ not followed by { stays literal
-		{"cost: $5", "cost: $5"},         // lone $ stays literal
-		{"a$", "a$"},                     // trailing $
+		{"$${HOME}", "${HOME}"},  // escape: literal ${HOME}
+		{"$$", "$$"},             // $$ not followed by { stays literal
+		{"cost: $5", "cost: $5"}, // lone $ stays literal
+		{"a$", "a$"},             // trailing $
 		{"$${A_1} is ${A_1}", "${A_1} is one"},
 	}
 	for _, c := range cases {

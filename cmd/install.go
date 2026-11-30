@@ -24,7 +24,6 @@ func daemonBinaryPath(execPath, dataDir string) (binPath string, needsCopy bool)
 	return home, execPath != home
 }
 
-
 const launchdLabel = "jp.nlink.task-clock"
 
 // launchctl runs the system launchctl; a variable so tests can intercept

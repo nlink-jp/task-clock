@@ -36,8 +36,8 @@ type TaskStatus struct {
 	// ReleasedUnmanaged: the run predates this daemon (adopted from the
 	// released ledger) — alive and honoring policies, but its exit status
 	// will be unknowable.
-	ReleasedUnmanaged bool `json:"released_unmanaged,omitempty"`
-	QueuedFor       *time.Time     `json:"queued_for,omitempty"`
+	ReleasedUnmanaged bool       `json:"released_unmanaged,omitempty"`
+	QueuedFor         *time.Time `json:"queued_for,omitempty"`
 	// OverrunSeconds is how far past a due fire the current run has pushed
 	// the schedule (displayed as the "overrun by N" state, never as a
 	// negative countdown — RFP §2).

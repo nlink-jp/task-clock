@@ -338,10 +338,10 @@ type rowScanner interface{ Scan(...any) error }
 
 func scanRun(rows rowScanner) (Run, error) {
 	var (
-		r                              Run
-		scheduledFor                   string
-		startedAt, finishedAt          sql.NullString
-		exitCode                       sql.NullInt64
+		r                     Run
+		scheduledFor          string
+		startedAt, finishedAt sql.NullString
+		exitCode              sql.NullInt64
 	)
 	if err := rows.Scan(&r.ID, &r.Task, &scheduledFor, &startedAt, &finishedAt,
 		&exitCode, &r.Outcome, &r.MissedReason, &r.LogPath, &r.Error); err != nil {
