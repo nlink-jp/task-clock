@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) +
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-31
+
 ### Changed
 
 - `make package` runs `govulncheck ./...` first (`make vuln`) and stops on a
