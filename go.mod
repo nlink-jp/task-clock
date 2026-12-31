@@ -1,6 +1,6 @@
 module github.com/nlink-jp/task-clock
 
-go 1.26
+go 1.27.5
 
 require (
 	github.com/nlink-jp/toml v0.1.1

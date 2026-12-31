@@ -15,6 +15,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) +
 - Release archives no longer contain the absolute paths of the machine that built
   them (`go build -trimpath`), and `make verify-release` refuses an
   archive that does.
+- Built with Go 1.27.5, which `go.mod` now requires (it was 1.26). The
+  published binaries were built with Go 1.27.3, whose standard library has
+  GO-2026-6859, GO-2026-7038, GO-2026-7049, GO-2026-7051 and GO-2026-7052.
 
 ## [0.4.1] - 2026-11-04
 
