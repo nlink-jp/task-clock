@@ -20,14 +20,14 @@ PLATFORMS := darwin/arm64
 ## build: compile the binary into dist/ (never use `go build` directly)
 build:
 	@mkdir -p $(DIST_DIR)
-	go build $(LDFLAGS) -o $(DIST_DIR)/$(BINARY) .
+	go build -trimpath $(LDFLAGS) -o $(DIST_DIR)/$(BINARY) .
 	@scripts/codesign-darwin.sh $(DIST_DIR)/$(BINARY) "$(CODESIGN_IDENTITY)"
 
 ## build-all: build the release platform matrix (darwin/arm64 only)
 build-all:
 	@mkdir -p $(DIST_DIR)
 	@for p in $(PLATFORMS); do os=$${p%/*}; arch=$${p#*/}; \
-		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch go build $(LDFLAGS) -o $(DIST_DIR)/$(BINARY)-$$os-$$arch . ; \
+		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch go build -trimpath $(LDFLAGS) -o $(DIST_DIR)/$(BINARY)-$$os-$$arch . ; \
 	done
 	@scripts/codesign-darwin.sh $(DIST_DIR)/$(BINARY)-darwin-arm64 "$(CODESIGN_IDENTITY)" "$(BINARY)"
 
@@ -77,6 +77,7 @@ verify-release:
 		fi; \
 		rm -rf "$$tmp"; \
 		exit $$rc
+	@scripts/verify-build-paths.py "$(DIST_DIR)" "$(VERSION)"
 	@echo "verify-release: OK ($(VERSION), notarized, unpacks, runs, reports its version)"
 
 ## test: run all tests
